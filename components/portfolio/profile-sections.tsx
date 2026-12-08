@@ -1,64 +1,86 @@
-import { experience, profile, skills } from "@/lib/portfolio-data";
+import Image from "next/image";
 
-export function About() {
+export function ProfileSections() {
   return (
-    <section id="about" className="section about-section" aria-labelledby="about-title">
-      <div className="about-intro">
-        <p className="eyebrow">A little about me</p>
-        <h2 id="about-title">Code is my craft. Curiosity is my edge.</h2>
-      </div>
-      <div className="about-copy">
-        <p>
-          I&apos;m {profile.name}, a Frontend Developer with a background in Information
-          Technology and a user-centered design mindset. I care about building
-          interfaces that are not only visually clear, but also smooth, responsive,
-          and genuinely easy to use.
-        </p>
-        <p>
-          My goal is to grow into a developer who can carry an idea from UI to a
-          finished product, while continuing to learn how thoughtful design improves
-          the way products work.
-        </p>
-        <a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer">
-          More about my journey <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </section>
-  );
-}
-
-export function Experience() {
-  return (
-    <section id="experience" className="section experience-section" aria-labelledby="experience-title">
-      <div className="section-heading compact-heading">
-        <p className="eyebrow">Experience</p>
-        <h2 id="experience-title">Learning by shipping.</h2>
-      </div>
-      <div className="experience-row">
-        <div>
-          <h3>{experience.title}</h3>
-          <p className="muted">{experience.company} · {experience.period}</p>
+    <>
+      <section id="about" className="about" aria-labelledby="about-title">
+        <div className="wrap about-grid">
+          <div>
+            <h2 id="about-title">
+              <Image src="/assets/cat.svg" alt="" width={44} height={39} />
+              About me
+            </h2>
+            <p className="lead">
+              I’m Ly, a frontend developer based in Da Nang, Vietnam, with a
+              focus on UI/UX design.
+            </p>
+            <p>
+              My work starts with a decision someone needs to make. On a map,
+              that might be whether to change routes. In a card game, it might
+              be whether a move is worth the cost.
+            </p>
+            <p>
+              I sketch the interaction in Figma, then build it in code to check
+              what stays visible, what changes and how the layout responds on a
+              smaller screen.
+            </p>
+          </div>
+          <dl className="profile">
+            <div>
+              <dt>Design</dt>
+              <dd>
+                Figma, Auto Layout, components, interaction design and
+                prototyping
+              </dd>
+            </div>
+            <div>
+              <dt>Frontend</dt>
+              <dd>
+                React, Next.js, TypeScript, JavaScript, HTML, CSS and Tailwind
+                CSS
+              </dd>
+            </div>
+            <div>
+              <dt>Education</dt>
+              <dd>
+                <strong>Information Technology</strong>
+                <br />
+                The University of Danang – University of Science and Technology
+                <br />
+                2022–2026
+              </dd>
+            </div>
+            <div>
+              <dt>English</dt>
+              <dd>TOEIC Listening &amp; Reading · 890/990</dd>
+            </div>
+          </dl>
         </div>
-        <p>{experience.summary}</p>
-      </div>
-    </section>
-  );
-}
-
-export function Skills() {
-  return (
-    <section className="section skills-section" aria-labelledby="skills-title">
-      <div className="section-heading compact-heading">
-        <p className="eyebrow">Toolkit</p>
-        <h2 id="skills-title">Tools I use to make things.</h2>
-      </div>
-      <div className="skills-list">
-        {skills.map((skill, index) => (
-          <span className="skill-item" key={skill}>
-            <span className="skill-index">{String(index + 1).padStart(2, "0")}</span>{skill}
-          </span>
-        ))}
-      </div>
-    </section>
+      </section>
+      <section
+        id="experience"
+        className="wrap experience"
+        aria-labelledby="experience-title"
+      >
+        <h2 id="experience-title">Experience</h2>
+        <article className="position">
+          <div className="company">
+            <h3>Frontend Development Intern</h3>
+            <span>Nov 2025 – Mar 2026</span>
+          </div>
+          <p className="employer">NCC</p>
+          <p>
+            Designs needed to hold up across browsers and screen sizes. I built
+            reusable React components, integrated APIs and worked with designers
+            to resolve differences between the mockups and the running
+            interface.
+          </p>
+          <p>
+            I also reviewed code with the team and fixed layout and interaction
+            issues as features evolved.
+          </p>
+        </article>
+      </section>
+    </>
   );
 }

@@ -1,30 +1,37 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { profile } from "@/lib/portfolio-data";
+import { Contact } from "@/components/portfolio/contact";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = `${profile.name} — ${profile.role} · UI/UX Design`;
+const description =
+  "Selected work by Hồ Quý Ly, a frontend developer in Da Nang, Vietnam. Explore touch controls, real-time navigation and game interfaces.";
 
 export const metadata: Metadata = {
-  title: "Ly Ho — Frontend Developer",
-  description:
-    "Ly Ho is a Frontend Developer building responsive and functional web experiences, with a growing interest in UI/UX.",
+  title: { default: title, template: "%s | Hồ Quý Ly" },
+  description,
+  authors: [{ name: profile.name }],
+  openGraph: { title, description, type: "website" },
+};
+export const viewport: Viewport = {
+  themeColor: "#b7eaff",
+  viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <body id="top">
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        {children}
+        <Contact />
+      </body>
     </html>
   );
 }

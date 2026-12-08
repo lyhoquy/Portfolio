@@ -1,23 +1,17 @@
-import { About, Experience, Skills } from "@/components/portfolio/profile-sections";
-import { Contact, Footer } from "@/components/portfolio/contact";
-import { Hero, SiteNav } from "@/components/portfolio/hero";
+import { Header } from "@/components/portfolio/mobile-nav";
+import { Hero } from "@/components/portfolio/hero";
 import { Projects } from "@/components/portfolio/projects";
-import { projects } from "@/lib/portfolio-data";
+import { ProfileSections } from "@/components/portfolio/profile-sections";
 
 export default function Home() {
   return (
-    <main>
-      <a className="skip-link" href="#top">Skip to content</a>
-      <SiteNav />
-      <div id="top" className="page-shell">
+    <div className="landing">
+      <Header home />
+      <main id="main">
         <Hero />
-        <Projects projects={projects} />
-        <About />
-        <Experience />
-        <Skills />
-        <Contact />
-      </div>
-      <Footer />
-    </main>
+        <Projects />
+        <ProfileSections />
+      </main>
+    </div>
   );
 }

@@ -1,32 +1,56 @@
+import Image from "next/image";
+import Link from "next/link";
 import { profile } from "@/lib/portfolio-data";
+import { EmailBox } from "./email-box";
 
 export function Contact() {
   return (
-    <section id="contact" className="contact-section" aria-labelledby="contact-title">
-      <p className="eyebrow">Have a project in mind?</p>
-      <h2 id="contact-title">Let&apos;s build something useful.</h2>
-      <p className="contact-copy">
-        I&apos;m open to frontend opportunities, collaborations, and thoughtful
-        conversations about building for the web.
-      </p>
-      <a className="button button-primary" href={`mailto:${profile.email}`}>
-        Get in touch <span aria-hidden="true">↗</span>
-      </a>
-      <div id="resume" className="contact-links" aria-label="Contact links">
-        <a href={`mailto:${profile.email}`}>Email</a>
-        <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-        <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-        <span className="resume-note">Resume PDF / add locally when ready.</span>
+    <footer id="contact">
+      <div className="wrap">
+        <div className="connect">
+          <div>
+            <h2>
+              Get in touch
+              <Image src="/assets/spark.svg" alt="" width={40} height={40} />
+            </h2>
+            <p>
+              For UI/UX design and frontend opportunities, please email me or
+              connect on{" "}
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+              .
+            </p>
+          </div>
+          <EmailBox email={profile.email} />
+        </div>
+        <div className="base">
+          <Link href="/#home" className="brand">
+            <Image src="/assets/cat.svg" width={34} height={30} alt="" />
+            {profile.brand} · Ly Hồ
+          </Link>
+          <div>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a href={profile.resume} download>
+              Download CV
+            </a>
+            <a href="#top">Back to top</a>
+          </div>
+        </div>
       </div>
-    </section>
-  );
-}
-
-export function Footer() {
-  return (
-    <footer className="site-footer">
-      <span>© 2026 Kiandas / Ly Ho</span>
-      <span>Built with care, not claims.</span>
     </footer>
   );
 }

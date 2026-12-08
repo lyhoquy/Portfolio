@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kiandas · Hồ Quý Ly
 
-## Getting Started
+An English portfolio for frontend development and UI/UX design. The homepage features Bàn Máy, Traffic Navigation and Afterhours. Each case study explains the problem, the constraints and the interface decisions behind the solution.
 
-First, run the development server:
+## Local development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Use Node.js 24 and the pnpm version pinned in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit [localhost:3000](http://localhost:3000). No database, API key or external font service is required.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content and structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Edit the profile, project order and case study sections in `lib/portfolio-data.ts`. Archived projects retain their existing URLs.
+- The App Router renders the homepage and each project at build time. The interactive menu, clock, map comparison and copy button use React client components.
+- `app/globals.css` contains the visual theme and responsive artwork. Tailwind CSS handles project grids and layout utilities.
+- `public/controller.html` is an isolated, interactive Bàn Máy demo with sample data. It never connects to a PC or a personal calendar.
+- Replace the English PDF in `public/` when updating the resume. The Plus Jakarta Sans license is in `public/assets/`.
 
-## Learn More
+## Verification and deployment
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+pnpm lint
+pnpm typecheck
+pnpm build
+pnpm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The standard build supports Next.js hosting, including Vercel. For a static host, set `STATIC_EXPORT=1` during the build and serve the contents of `out/` from the domain root with directory index support.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sh
+STATIC_EXPORT=1 pnpm build
+pnpm test:export
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The export checks cover project links, previous URLs, local assets, anchors and the resume. Test the mobile menu, map toggle and embedded prototype in a browser before publishing.

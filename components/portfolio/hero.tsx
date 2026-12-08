@@ -1,59 +1,79 @@
+import Image from "next/image";
 import { profile } from "@/lib/portfolio-data";
-import { MobileNav } from "@/components/portfolio/mobile-nav";
-
-export function SiteNav() {
-  return (
-    <nav className="site-nav" aria-label="Primary navigation">
-      <a className="brand" href="#top" aria-label={`${profile.brand} home`}>
-        <span className="brand-mark">K</span>
-        <span>{profile.brand}</span>
-      </a>
-      <div className="nav-links">
-        <a href="#work">Projects</a>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
-      </div>
-      <MobileNav />
-      <a className="nav-resume" href="#resume">
-        Resume <span aria-hidden="true">↗</span>
-      </a>
-    </nav>
-  );
-}
+import { Icon } from "./icon";
+import { LocalTime } from "./local-time";
 
 export function Hero() {
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-intro">
-        <div className="hero-copy-block">
-          <p className="eyebrow">{profile.name} / {profile.role}</p>
-          <h1 id="hero-title">
-            Frontend interfaces
-            <span>built for real use.</span>
-          </h1>
-          <p className="hero-lede">
-            I build responsive interfaces that connect frontend experiences with
-            realtime systems and computer-vision features.
-          </p>
-          <div className="hero-actions" aria-label="Hero actions">
-            <a className="button button-primary" href="#work">
-              View selected projects <span aria-hidden="true">↓</span>
+    <section className="hero" id="home" aria-labelledby="name">
+      <div className="world" aria-hidden="true">
+        <Image
+          src="/assets/danang.webp"
+          alt=""
+          width={1983}
+          height={793}
+          preload
+          unoptimized
+        />
+      </div>
+      <div className="wrap intro">
+        <h1 id="name">
+          {profile.name}
+          <Image
+            className="spark"
+            src="/assets/spark.svg"
+            alt=""
+            width={50}
+            height={48}
+            loading="eager"
+          />
+        </h1>
+        <p className="role">
+          {profile.role} <span>·</span> UI/UX Design
+        </p>
+        <p className="intro-copy">
+          I design and build interfaces that help people follow a route, control
+          a device or plan their next move.
+        </p>
+        <div className="actions">
+          <a className="btn main" href="#projects">
+            <Icon name="grid" />
+            View Projects
+          </a>
+          <a
+            className="btn resume"
+            href={profile.resume}
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon name="download" />
+            View Resume
+          </a>
+          <div className="social">
+            <a
+              aria-label="GitHub"
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="github" />
             </a>
-            <a className="button button-secondary" href={`mailto:${profile.email}`}>
-              Contact me <span aria-hidden="true">↗</span>
+            <a
+              aria-label="LinkedIn"
+              href={profile.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="linkedin" />
             </a>
           </div>
         </div>
-        <div className="hero-placeholder" role="img" aria-label="Portrait placeholder for Ly Ho">
-          <span className="placeholder-kicker">Portrait / replace locally</span>
-          <strong>LY<br />HO</strong>
-          <span className="placeholder-role">Frontend<br />Developer</span>
-        </div>
       </div>
-      <div className="hero-note">
-        <span className="status-dot" aria-hidden="true" />
-        React · TypeScript · responsive UI
+      <div className="time">
+        <Icon name="pin" />
+        <span>Da Nang, Vietnam</span>
+        <span className="separator" />
+        <LocalTime />
       </div>
     </section>
   );
