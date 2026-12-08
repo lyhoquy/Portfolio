@@ -28,7 +28,7 @@ Open [localhost:3000](http://localhost:3000). On Windows PowerShell, use `pnpm.c
 | Artwork, screenshots, icon sprite and local font | [public/assets/](public/assets/) |
 | Interactive Table Desk demo with sample data | [public/controller.html](public/controller.html) |
 | Map comparison labels, screenshots and captions | [components/map-comparison.tsx](components/map-comparison.tsx) |
-| Resume | `public/Ly-Ho-Resume.pdf` (optional, ignored by Git) |
+| Resume | [public/Ly-Ho-Resume.pdf](public/Ly-Ho-Resume.pdf) |
 | Previous public addresses | [lib/legacy-links.json](lib/legacy-links.json) |
 
 ## How rendering works
@@ -40,7 +40,7 @@ Interactive React components handle the mobile menu, local clock, copy button an
 ## Common edits
 
 - **Change the introduction.** Edit `profile.intro` and save. The homepage updates in the development server. The PDF is a separate file.
-- **Add a resume locally.** Put a PDF at `public/Ly-Ho-Resume.pdf` before starting or building the app. The hero links to Experience when the file is absent. Git ignores local PDFs by default. A hosted build will serve the PDF if you include it in that build.
+- **Replace the resume.** Overwrite `public/Ly-Ho-Resume.pdf`. If you choose a different filename, update `profile.resume`, the redirect destination and the resume check.
 - **Reorder projects.** Move complete objects in `projects`. The card order and next-project links follow the array.
 - **Add a project.** Duplicate an entry with a similar layout, use a unique lowercase slug and replace all content. Use `narrative` for paragraphs and `image` for screenshots. The `prototype` and `compare` blocks are specific to Table Desk and Traffic Navigation. A new preview layout needs a matching `preview` type and a rendering case in `components/projects.tsx`.
 - **Rename a URL.** Update its slug and add the previous address to `lib/legacy-links.json`. Point aliases directly at their final destinations. Check previously shared URLs before publishing.

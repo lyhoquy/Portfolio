@@ -45,16 +45,10 @@ test("the project cards lead to unique case studies, including Table Desk", () =
   assert.deepEqual(rendered.sort(), [...projects].sort());
 });
 
-test("legacy links resolve and the resume is optional", () => {
-  const hasResume = existsSync("public/Ly-Ho-Resume.pdf");
-  assert.equal(home.includes('href="/Ly-Ho-Resume.pdf"'), hasResume);
-  if (!hasResume) assert.ok(home.includes('href="#experience"'));
+test("legacy links resolve and both resume addresses serve the new PDF", () => {
+  assert.ok(home.includes('href="/Ly-Ho-Resume.pdf"'));
   for (const [path, target] of Object.entries(legacyLinks)) {
     if (path.endsWith(".pdf")) {
-      if (!hasResume) {
-        assert.equal(existsSync(fileFor(path)), false);
-        continue;
-      }
       const pdf = readFileSync(fileFor(target));
       assert.equal(pdf.subarray(0, 5).toString(), "%PDF-");
       assert.deepEqual(readFileSync(fileFor(path)), pdf);

@@ -35,21 +35,15 @@ export function Hero() {
             <Icon name="grid" />
             View Projects
           </a>
-          {profile.resume ? (
-            <a
-              className="btn resume"
-              href={profile.resume}
-              target="_blank"
-              rel="noopener"
-            >
-              <Icon name="download" />
-              View Resume
-            </a>
-          ) : (
-            <a className="btn resume" href="#experience">
-              View Experience
-            </a>
-          )}
+          <a
+            className="btn resume"
+            href={profile.resume}
+            target="_blank"
+            rel="noopener"
+          >
+            <Icon name="download" />
+            View Resume
+          </a>
           <div className="social">
             <a
               aria-label="GitHub"

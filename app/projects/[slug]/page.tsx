@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { profile } from "@/lib/profile";
 import { Header } from "@/components/header";
 import { StudySection } from "@/components/project-section";
 import { getProject, projects } from "@/lib/projects";
@@ -38,7 +37,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <div className="study">
-      <Header name={profile.name} brand={profile.brand} />
+      <Header />
       <main id="main">
         <article className="wrap study-article">
           <div className="crumb">

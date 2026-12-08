@@ -1,5 +1,5 @@
 import { execSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import legacyLinks from "../lib/legacy-links.json" with { type: "json" };
 
@@ -14,8 +14,7 @@ for (const [source, destination] of Object.entries(legacyLinks)) {
   const file = join("out", source, source.endsWith("/") ? "index.html" : "");
   mkdirSync(dirname(file), { recursive: true });
   if (source.endsWith(".pdf")) {
-    if (existsSync(join("out", destination)))
-      copyFileSync(join("out", destination), file);
+    copyFileSync(join("out", destination), file);
     continue;
   }
   writeFileSync(

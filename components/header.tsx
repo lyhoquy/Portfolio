@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { profile } from "@/lib/profile";
 import { Icon } from "./icon";
 
 const sections = [
@@ -12,15 +13,7 @@ const sections = [
   { id: "experience", label: "Experience" },
 ];
 
-export function Header({
-  home = false,
-  name,
-  brand,
-}: {
-  home?: boolean;
-  name: string;
-  brand: string;
-}) {
+export function Header({ home = false }: { home?: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState(home ? "home" : "projects");
@@ -94,7 +87,7 @@ export function Header({
         <Link
           className="brand"
           href="/#home"
-          aria-label={`${name}, home`}
+          aria-label={`${profile.name}, home`}
           onClick={close}
         >
           <Image
@@ -104,7 +97,7 @@ export function Header({
             alt=""
             loading="eager"
           />
-          {brand}
+          {profile.brand}
         </Link>
         <nav id="links" aria-label="Main">
           {sections.map(({ id, label }) => (

@@ -39,6 +39,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# Optional local resume. Keep personal documents out of Git by default.
-/public/*.pdf

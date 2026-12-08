@@ -1,8 +1,3 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-
-const resume = "/Ly-Ho-Resume.pdf";
-
 export const profile = {
   name: "Ly Ho",
   brand: "Kiandas",
@@ -11,7 +6,7 @@ export const profile = {
   email: "hoquyly.dev@gmail.com",
   github: "https://github.com/lyhoquy",
   linkedin: "https://www.linkedin.com/in/hoquylyka/",
-  resume: existsSync(join(process.cwd(), "public", resume)) ? resume : null,
+  resume: "/Ly-Ho-Resume.pdf",
   intro:
     "I build interfaces that help people follow a route, control a device or plan their next move.",
   about: [

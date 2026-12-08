@@ -43,11 +43,9 @@ export function Contact() {
             >
               LinkedIn
             </a>
-            {profile.resume && (
-              <a href={profile.resume} download>
-                Download CV
-              </a>
-            )}
+            <a href={profile.resume} download>
+              Download CV
+            </a>
             <a href="#top">Back to top</a>
           </div>
         </div>
