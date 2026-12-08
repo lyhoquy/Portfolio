@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { selectedWork, type FeaturedProject } from "@/lib/portfolio-data";
+import { projects, type Project } from "@/lib/projects";
 
-function Preview({ type }: { type: FeaturedProject["preview"] }) {
-  switch (type) {
+function Preview({ project }: { project: Project }) {
+  switch (project.preview) {
     case "tablet":
       return (
         <iframe
-          title="Bàn Máy dashboard preview"
+          title={`${project.title} dashboard preview`}
           tabIndex={-1}
           aria-hidden="true"
           src="/controller.html"
@@ -42,7 +42,7 @@ export function Projects() {
         Selected work
       </h2>
       <div className="projects grid grid-cols-1 min-[761px]:grid-cols-3">
-        {selectedWork.map((project) => (
+        {projects.map((project) => (
           <article key={project.slug} className="project">
             <Link
               className="project-link"
@@ -50,7 +50,7 @@ export function Projects() {
               aria-label={`View the ${project.title} case study`}
             >
               <div className={`media ${project.preview}`}>
-                <Preview type={project.preview} />
+                <Preview project={project} />
               </div>
               <p className="discipline">{project.discipline}</p>
               <h3>{project.title}</h3>

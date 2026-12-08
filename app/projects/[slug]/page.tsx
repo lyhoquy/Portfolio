@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Header } from "@/components/portfolio/mobile-nav";
-import { StudySection } from "@/components/portfolio/project-section";
-import { getProject, projects, selectedWork } from "@/lib/portfolio-data";
+import { Header } from "@/components/header";
+import { StudySection } from "@/components/project-section";
+import { getProject, projects } from "@/lib/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,8 +32,8 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
-  const index = selectedWork.findIndex((item) => item.slug === slug);
-  const next = selectedWork[(index + 1) % selectedWork.length];
+  const index = projects.findIndex((item) => item.slug === slug);
+  const next = projects[(index + 1) % projects.length];
 
   return (
     <div className="study">
@@ -67,6 +67,7 @@ export default async function ProjectPage({ params }: Props) {
                     : section.kind
               }
               section={section}
+              projectTitle={project.title}
             />
           ))}
           {project.source && (

@@ -1,8 +1,14 @@
 import Image from "next/image";
-import type { ProjectSection } from "@/lib/portfolio-data";
+import type { ProjectSection } from "@/lib/projects";
 import { MapComparison } from "./map-comparison";
 
-export function StudySection({ section }: { section: ProjectSection }) {
+export function StudySection({
+  section,
+  projectTitle,
+}: {
+  section: ProjectSection;
+  projectTitle: string;
+}) {
   switch (section.kind) {
     case "narrative":
       return (
@@ -68,7 +74,7 @@ export function StudySection({ section }: { section: ProjectSection }) {
           <div className="prototype-frame">
             <iframe
               src="/controller.html"
-              title="Bàn Máy interactive touch controller"
+              title={`${projectTitle} interactive touch controller`}
               sandbox="allow-scripts"
             />
           </div>

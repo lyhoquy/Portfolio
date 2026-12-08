@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { profile } from "@/lib/profile";
 import { Icon } from "./icon";
 
 const sections = [
@@ -86,7 +87,7 @@ export function Header({ home = false }: { home?: boolean }) {
         <Link
           className="brand"
           href="/#home"
-          aria-label="Hồ Quý Ly, home"
+          aria-label={`${profile.name}, home`}
           onClick={close}
         >
           <Image
@@ -96,7 +97,7 @@ export function Header({ home = false }: { home?: boolean }) {
             alt=""
             loading="eager"
           />
-          Ly Hồ
+          {profile.brand}
         </Link>
         <nav id="links" aria-label="Main">
           {sections.map(({ id, label }) => (

@@ -1,7 +1,7 @@
-import { Header } from "@/components/portfolio/mobile-nav";
-import { Hero } from "@/components/portfolio/hero";
-import { Projects } from "@/components/portfolio/projects";
-import { ProfileSections } from "@/components/portfolio/profile-sections";
+import { Header } from "@/components/header";
+import { Hero } from "@/components/hero";
+import { Projects } from "@/components/projects";
+import { ProfileSections } from "@/components/profile-sections";
 
 export default function Home() {
   return (

@@ -1,13 +1,3 @@
-export const profile = {
-  name: "Hồ Quý Ly",
-  brand: "Kiandas",
-  role: "Frontend Developer",
-  email: "hoquyly.dev@gmail.com",
-  github: "https://github.com/lyhoquy",
-  linkedin: "https://www.linkedin.com/in/hoquylyka/",
-  resume: "/Ho-Quy-Ly-CV-EN.pdf",
-};
-
 export type ProjectSection =
   | {
       kind: "narrative";
@@ -32,26 +22,23 @@ export type Project = {
   metadata: Record<string, string>;
   sections: ProjectSection[];
   source?: string;
-};
-
-export type FeaturedProject = Project & {
   preview: "tablet" | "traffic" | "after";
   discipline: string;
   description: string;
 };
 
-export const selectedWork: FeaturedProject[] = [
+export const projects: Project[] = [
   {
-    slug: "ban-may",
-    title: "Bàn Máy",
+    slug: "table-desk",
+    title: "Table Desk",
     preview: "tablet",
-    discipline: "UI/UX design & frontend",
+    discipline: "Touch interfaces",
     description:
       "A spare iPad becomes a touch controller for Windows, keeping volume and shortcuts within reach.",
     headline: "Turning an old iPad into a Windows controller",
     lead: "Changing the volume or checking the next meeting meant leaving the window I was working in. An unused iPad gave those tasks a screen of their own.",
     metadata: {
-      "My role": "UI/UX design and frontend",
+      "My role": "Frontend development",
       Project: "Personal prototype · 2026",
       Tools: "HTML, CSS, JavaScript, Python",
     },
@@ -175,7 +162,7 @@ export const selectedWork: FeaturedProject[] = [
     slug: "afterhours",
     title: "Afterhours",
     preview: "after",
-    discipline: "Interaction design & game UI",
+    discipline: "Game interfaces",
     description:
       "A card inspection panel lets players compare a move with the board before committing to it.",
     headline: "Reading a card without losing sight of the board",
@@ -249,58 +236,6 @@ export const selectedWork: FeaturedProject[] = [
     ],
   },
 ];
-
-// Existing portfolio URLs remain available without changing the curated homepage.
-const archive: Project[] = [
-  {
-    slug: "vietnamese-food-recognition",
-    title: "Vietnamese Food Recognition & Travel Guide",
-    headline: "From a dish to its recipe and region",
-    lead: "Recognizing an unfamiliar dish is only the first step. A visitor may also want to know how it is made and where to find it.",
-    metadata: {
-      "My role": "Web and edge-device development",
-      Project: "Project · 2025",
-      Tools: "Python, Flask, TensorFlow, Leaflet, Raspberry Pi",
-    },
-    source: "https://github.com/lyhoquy/PBL5",
-    sections: [
-      {
-        kind: "narrative",
-        heading: "The approach",
-        paragraphs: [
-          {
-            text: "I worked on the web interface and the recognition system. The project brings food identification, recipe lookup and related travel destinations into one experience.",
-          },
-        ],
-      },
-    ],
-  },
-  {
-    slug: "personal-portfolio",
-    title: "Personal Portfolio",
-    headline: "Showing how an interface works",
-    lead: "A screenshot can show how a page looks. It leaves out what happens when someone taps a control or a new alert arrives.",
-    metadata: {
-      "My role": "Design and frontend",
-      Project: "Personal project · 2026",
-      Tools: "Next.js, React, TypeScript, Tailwind CSS",
-    },
-    source: "https://github.com/lyhoquy/Portfolio",
-    sections: [
-      {
-        kind: "narrative",
-        heading: "The approach",
-        paragraphs: [
-          {
-            text: "I paired the written case studies with a working dashboard prototype, a map comparison and game screens with captions. Each example puts the interaction next to the reasoning behind it.",
-          },
-        ],
-      },
-    ],
-  },
-];
-
-export const projects: Project[] = [...selectedWork, ...archive];
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
