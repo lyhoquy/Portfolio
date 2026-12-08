@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { profile } from "@/lib/portfolio-data";
-import { Contact } from "@/components/portfolio/contact";
+import { profile } from "@/lib/profile";
+import { Contact } from "@/components/contact";
 import "./globals.css";
 
-const title = `${profile.name} — ${profile.role} · UI/UX Design`;
-const description =
-  "Selected work by Hồ Quý Ly, a frontend developer in Da Nang, Vietnam. Explore touch controls, real-time navigation and game interfaces.";
+const title = `${profile.name} — ${profile.role}`;
+const description = `Selected work by ${profile.name}, a ${profile.role.toLowerCase()} in ${profile.location}. Explore touch controls, real-time navigation and game interfaces.`;
 
 export const metadata: Metadata = {
-  title: { default: title, template: "%s | Hồ Quý Ly" },
+  title: { default: title, template: `%s | ${profile.name}` },
   description,
+  icons: { icon: "/assets/cat.svg" },
   authors: [{ name: profile.name }],
   openGraph: { title, description, type: "website" },
 };

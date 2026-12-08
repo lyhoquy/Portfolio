@@ -12,7 +12,15 @@ const sections = [
   { id: "experience", label: "Experience" },
 ];
 
-export function Header({ home = false }: { home?: boolean }) {
+export function Header({
+  home = false,
+  name,
+  brand,
+}: {
+  home?: boolean;
+  name: string;
+  brand: string;
+}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState(home ? "home" : "projects");
@@ -86,7 +94,7 @@ export function Header({ home = false }: { home?: boolean }) {
         <Link
           className="brand"
           href="/#home"
-          aria-label="Hồ Quý Ly, home"
+          aria-label={`${name}, home`}
           onClick={close}
         >
           <Image
@@ -96,7 +104,7 @@ export function Header({ home = false }: { home?: boolean }) {
             alt=""
             loading="eager"
           />
-          Ly Hồ
+          {brand}
         </Link>
         <nav id="links" aria-label="Main">
           {sections.map(({ id, label }) => (

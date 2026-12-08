@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { profile } from "@/lib/portfolio-data";
+import { profile } from "@/lib/profile";
 import { Icon } from "./icon";
 import { LocalTime } from "./local-time";
 
@@ -28,27 +28,28 @@ export function Hero() {
             loading="eager"
           />
         </h1>
-        <p className="role">
-          {profile.role} <span>·</span> UI/UX Design
-        </p>
-        <p className="intro-copy">
-          I design and build interfaces that help people follow a route, control
-          a device or plan their next move.
-        </p>
+        <p className="role">{profile.role}</p>
+        <p className="intro-copy">{profile.intro}</p>
         <div className="actions">
           <a className="btn main" href="#projects">
             <Icon name="grid" />
             View Projects
           </a>
-          <a
-            className="btn resume"
-            href={profile.resume}
-            target="_blank"
-            rel="noopener"
-          >
-            <Icon name="download" />
-            View Resume
-          </a>
+          {profile.resume ? (
+            <a
+              className="btn resume"
+              href={profile.resume}
+              target="_blank"
+              rel="noopener"
+            >
+              <Icon name="download" />
+              View Resume
+            </a>
+          ) : (
+            <a className="btn resume" href="#experience">
+              View Experience
+            </a>
+          )}
           <div className="social">
             <a
               aria-label="GitHub"
@@ -71,7 +72,7 @@ export function Hero() {
       </div>
       <div className="time">
         <Icon name="pin" />
-        <span>Da Nang, Vietnam</span>
+        <span>{profile.location}</span>
         <span className="separator" />
         <LocalTime />
       </div>

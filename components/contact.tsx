@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { profile } from "@/lib/portfolio-data";
+import { profile } from "@/lib/profile";
 import { EmailBox } from "./email-box";
 
 export function Contact() {
@@ -14,8 +14,7 @@ export function Contact() {
               <Image src="/assets/spark.svg" alt="" width={40} height={40} />
             </h2>
             <p>
-              For UI/UX design and frontend opportunities, please email me or
-              connect on{" "}
+              For frontend opportunities, please email me or connect on{" "}
               <a
                 href={profile.linkedin}
                 target="_blank"
@@ -31,7 +30,7 @@ export function Contact() {
         <div className="base">
           <Link href="/#home" className="brand">
             <Image src="/assets/cat.svg" width={34} height={30} alt="" />
-            {profile.brand} · Ly Hồ
+            {profile.brand} · {profile.name}
           </Link>
           <div>
             <a href={profile.github} target="_blank" rel="noopener noreferrer">
@@ -44,9 +43,11 @@ export function Contact() {
             >
               LinkedIn
             </a>
-            <a href={profile.resume} download>
-              Download CV
-            </a>
+            {profile.resume && (
+              <a href={profile.resume} download>
+                Download CV
+              </a>
+            )}
             <a href="#top">Back to top</a>
           </div>
         </div>

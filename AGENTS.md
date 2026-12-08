@@ -2,9 +2,9 @@
 
 ## 1. Project
 
-A personal portfolio for Ly Ho, a UI/UX Designer & Developer.
+A personal portfolio for Ly Ho, a Frontend Developer working under the name Kiandas.
 
-The repository is being rebuilt from a fresh Next.js scaffold. The current repository may contain infrastructure but does not yet contain the final portfolio content.
+The current site presents three English case studies. See README.md for the source layout and build commands.
 
 Target architecture:
 

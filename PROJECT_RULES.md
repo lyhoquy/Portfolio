@@ -32,7 +32,7 @@ The portfolio should communicate Ly's ability to:
 * turn designs or requirements into working products;
 * use Git and deployment workflows where demonstrated.
 
-UI/UX is a supporting direction: Ly is actively learning UI/UX and product design to improve how interfaces feel and work. The portfolio must not present Ly as a professional UI/UX Designer or Product Designer without corresponding proof.
+Use Frontend Developer as the sole professional title. Describe design skills in project context and keep project contributions accurate.
 
 The portfolio should not claim Full-stack Developer, AI Engineer, or other stronger positioning without sufficient evidence.
 
